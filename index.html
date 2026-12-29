@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Question for You ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffe0eb, #fff0f5, #ffd6e7);
+      color: #74334d;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 35px 20px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #d63378;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      color: #d63378;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 10px auto;
+    }
+
+    button {
+      background: #e75480;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 12px;
+      box-shadow: 0 5px 15px rgba(214, 51, 120, 0.25);
+      transition: 0.25s;
+    }
+
+    button:hover {
+      background: #c92f68;
+      transform: scale(1.05);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 28px;
+      border-radius: 25px;
+      width: min(100%, 650px);
+      box-shadow: 0 8px 25px rgba(214, 51, 120, 0.15);
+      border: 1px solid white;
+    }
+
+    .gift-container {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 180px));
+      gap: 20px;
+      justify-content: center;
+      margin: 25px 0;
+    }
+
+    .gift {
+      background: white;
+      padding: 25px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px #e9a6bd;
+      transition: 0.25s;
+    }
+
+    .gift:hover {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+
+    .gift span {
+      font-size: 45px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    #giftMessage {
+      min-height: 65px;
+      font-weight: bold;
+      color: #c92f68;
+    }
+
+    .letter {
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .music-player {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 25px;
+      border-radius: 25px;
+      width: min(100%, 450px);
+      margin: 20px auto;
+      box-shadow: 0 8px 25px rgba(214, 51, 120, 0.15);
+      border: 1px solid white;
+    }
+
+    .music-player audio {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 220px));
+      gap: 15px;
+      justify-content: center;
+      margin: 25px auto;
+      width: 100%;
+    }
+
+    .photos img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 5px solid white;
+      box-shadow: 0 5px 15px rgba(214, 51, 120, 0.2);
+      transition: 0.3s;
+    }
+
+    .photos img:hover {
+      transform: scale(1.04);
+    }
+
+    .proposal-buttons {
+      position: relative;
+      height: 240px;
+      margin-top: 15px;
+    }
+
+    .proposal-buttons button {
+      position: absolute;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .yes-button {
+      font-size: 1.2rem;
+      padding: 16px 40px;
+      left: 50%;
+      top: 20px;
+      translate: -50% 0;
+    }
+
+    .no-button {
+      background: #999;
+      left: calc(50% - 40px);
+      top: 115px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: left 0.18s ease, top 0.18s ease;
+    }
+
+    .no-button:hover {
+      background: #999;
+    }
+
+    #noMessage {
+      min-height: 60px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #c92f68;
+    }
+
+    .big-heart {
+      font-size: 75px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      pointer-events: none;
+      animation: floatUp 6s linear forwards;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #956477;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .photos img {
+        height: 155px;
+      }
+
+      .gift-container {
+        gap: 12px;
+      }
+
+      .gift {
+        padding: 18px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1: WELCOME -->
+  <section class="page active" id="p1">
+    <div class="card">
+      <div class="big-heart">💗</div>
+      <h1>Hyy, Babe!</h1>
+      <p>
+        I made something special for you.
+        It has a few memories, a little music,
+        and something I've wanted to tell you.
+      </p>
+      <p>Are you ready for a little surprise? 🥹</p>
+      <button onclick="showPage(2)">Let's Begin ❤️</button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 2: MYSTERY GIFTS -->
+  <section class="page" id="p2">
+    <div class="card">
+      <h1>Four Little Surprises 🎁</h1>
+      <p>Choose each gift and discover what's inside.</p>
+
+      <div class="gift-container">
+        <div class="gift" onclick="openGift(0)">
+          <span>💐</span>
+          Gift 1
+        </div>
+
+        <div class="gift" onclick="openGift(1)">
+          <span>🍦</span>
+          Gift 2
+        </div>
+
+        <div class="gift" onclick="openGift(2)">
+          <span>🧸</span>
+          Gift 3
+        </div>
+
+        <div class="gift" onclick="openGift(3)">
+          <span>💗</span>
+          Gift 4
+        </div>
+      </div>
+
+      <p id="giftMessage">Your surprises are waiting... ❤️</p>
+      <button onclick="showPage(3)">Continue 💗</button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 3: LOVE LETTER -->
+  <section class="page" id="p3">
+    <div class="card">
+      <h1>A Little Letter for You 💌</h1>
+
+      <div class="letter">
+Dear You,
+
+I don't know exactly when it happened,
+but somewhere along the way, you became
+someone really special to me.
+
+Your smile makes ordinary moments better.
+Talking to you makes my day brighter.
+And even the smallest memories with you
+mean more than you might realise.
+
+I don't know what the future holds,
+but I know I'd love to make more memories
+with you.
+
+This little website is just my way of
+telling you how much you mean to me.
+
+With lots of affection,
+Someone who really likes you ❤️
+      </div>
+
+      <button onclick="showPage(4)">A Song for You 🎵</button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 4: MUSIC -->
+  <section class="page" id="p4">
+    <div class="card">
+      <h1>Our Little Melody 🎶</h1>
+      <p>
+        Some feelings are difficult to explain in words.
+        Sometimes, a song says everything.
+      </p>
+
+      <div class="music-player">
+        <div style="font-size: 50px;">🎧💗</div>
+        <h2>Our Special Song</h2>
+        <p>Press play and enjoy the melody.</p>
+
+        <audio controls loop>
+          <source src="our-song.mp3" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+      </div>
+
+      <button onclick="showPage(5)">Some beautiful pics 📸</button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 5: PHOTOS + SONG -->
+  <section class="page" id="p5">
+    <div class="card">
+      <h1>My Babe Beautiful Pics ❤️</h1>
+
+      <p>
+        Every picture has a story,
+        and somehow every story reminds me of you.
+      </p>
+
+      <!-- SONG PLAYER IN PHOTO SECTION -->
+      <div class="music-player">
+        <div style="font-size: 45px;">🎧💗</div>
+        <h2>A Little Song for You</h2>
+        <p>Close your eyes and feel the melody ❤️</p>
+
+        <audio controls loop>
+          <source src="memory-song.mp3" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+      </div>
+
+      <h2 style="margin-top: 30px;">Beautiful Memories 📸</h2>
+
+      <div class="photos">
+        <img src="her1.jpg" alt="Memory 1">
+        <img src="her2.jpg" alt="Memory 2">
+        <img src="her3.jpg" alt="Memory 3">
+        <img src="her4.jpg" alt="Memory 4">
+      </div>
+
+      <p>
+        And my favourite memory is still waiting to be made. 🥹
+      </p>
+
+      <button onclick="showPage(6)">One Last Question ❤️</button>
+    </div>
+  </section>
+
+
+  <!-- PAGE 6: PROPOSAL -->
+  <section class="page" id="p6">
+    <div class="card">
+      <div class="big-heart">❤️</div>
+
+      <h1>So, Here's My Question...</h1>
+
+      <p>
+        I really like you, and I want to make
+        more beautiful memories with you.
+      </p>
+
+      <h2>Will you be my girlfriend? 🥹💕</h2>
+
+      <div class="proposal-buttons">
+        <button class="yes-button" onclick="sayYes()">
+          YES! ❤️
+        </button>
+
+        <button type="button" class="no-button" id="noButton">
+          No
+        </button>
+      </div>
+
+      <p id="noMessage" class="small-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+
+  <!-- PAGE 7: YES CELEBRATION -->
+  <section class="page" id="p7">
+    <div class="card">
+      <div class="big-heart">💗</div>
+
+      <h1>I LOVE YOU! ❤️</h1>
+
+      <h2>My Favourite Person! 🌷</h2>
+
+      <p>
+        You just made me the happiest person!
+      </p>
+
+      <p>
+        Here's to more smiles, silly conversations,
+        beautiful memories, and little adventures together.
+      </p>
+
+      <div style="font-size: 45px; margin: 20px;">
+        🌷 🍦 💕 🌸
+      </div>
+
+      <h2>Happy New Year 2027! 🎉</h2>
+      <p>Let's make this year unforgettable. ❤️</p>
+    </div>
+  </section>
+
+
+  <script>
+    // CHANGE THESE MESSAGES TO YOUR OWN
+    const giftMessages = [
+      "A beautiful bouquet of lilies for my beautiful girl. Just like these flowers, may your days always bloom with happiness. 🤍🌸",
+      "A sweet ice cream treat for my sweetest girl! I hope I get to enjoy lots of ice creams with you. 🍦💕",
+      "A soft, cuddly teddy to remind you that you are loved and cherished. 🧸❤️",
+      "My promise to you: I will always be by your side, through happy days and difficult ones. I will always support you, care for you, and be there for you. I promise. ❤️"
+    ];
+
+    function showPage(pageNumber) {
+      // Songs keep playing when moving between sections.
+      // A song is paused only when another song is started.
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      const nextPage = document.getElementById("p" + pageNumber);
+
+      if (nextPage) {
+        nextPage.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function openGift(index) {
+      document.getElementById("giftMessage").textContent =
+        giftMessages[index];
+    }
+
+    function sayYes() {
+      showPage(7);
+      startHearts();
+    }
+
+    // Compliments shown each time she tries "No"
+    const noCompliments = [
+      "Someone with such a beautiful smile deserves to press YES 🥹",
+      "You're too sweet to say no. The YES button is waiting 💗",
+      "Pretty girl, wrong button! Try the pink one 🌸",
+      "Your eyes are lovely, so look up at YES ✨",
+      "You make every day brighter. One YES would make mine 💕",
+      "Smart and beautiful people usually choose YES 😌❤️",
+      "Even this button knows you're special. It ran away! 🙈"
+    ];
+
+    const noButton = document.getElementById("noButton");
+    let noCount = 0;
+    let lastDodge = 0;
+
+    function dodgeNoButton(event) {
+      event.preventDefault();
+
+      // One tap fires several events; react only once
+      if (Date.now() - lastDodge < 300) return;
+      lastDodge = Date.now();
+
+      const area = noButton.parentElement;
+      const yes = area.querySelector(".yes-button");
+      const maxX = area.clientWidth - noButton.offsetWidth;
+      const maxY = area.clientHeight - noButton.offsetHeight;
+      const oldX = noButton.offsetLeft;
+      const oldY = noButton.offsetTop;
+
+      // Yes is centred, so work out its real left edge
+      const yesLeft = yes.offsetLeft - yes.offsetWidth / 2;
+      const yesBottom = yes.offsetTop + yes.offsetHeight;
+
+      let x = 0, y = maxY;
+      for (let i = 0; i < 60; i++) {
+        const tx = Math.random() * maxX;
+        const ty = Math.random() * maxY;
+        const overYes = ty < yesBottom + 10 &&
+          tx + noButton.offsetWidth > yesLeft - 10 &&
+          tx < yesLeft + yes.offsetWidth + 10;
+        if (!overYes && Math.hypot(tx - oldX, ty - oldY) > 80) {
+          x = tx;
+          y = ty;
+          break;
+        }
+      }
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+
+      document.getElementById("noMessage").textContent =
+        noCompliments[noCount++ % noCompliments.length];
+    }
+
+    // pointerenter: mouse hover. pointerdown: finger tap. click: keyboard.
+    ["pointerenter", "pointerdown", "click"].forEach(type =>
+      noButton.addEventListener(type, dodgeNoButton)
+    );
+
+    // Allow only one song to play at a time across the whole website.
+    document.querySelectorAll("audio").forEach(audio => {
+      audio.addEventListener("play", () => {
+        document.querySelectorAll("audio").forEach(otherAudio => {
+          if (otherAudio !== audio) {
+            otherAudio.pause();
+          }
+        });
+      });
+    });
+
+    // Floating heart animation
+    let heartInterval;
+
+    function startHearts() {
+      if (heartInterval) {
+        clearInterval(heartInterval);
+      }
+
+      heartInterval = setInterval(() => {
+        const heart = document.createElement("div");
+
+        heart.className = "floating-heart";
+        heart.textContent = ["❤️", "💗", "💕", "💖", "🌸"][
+          Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+          (4 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }, 350);
+    }
+  </script>
+
+</body>
+</html>
